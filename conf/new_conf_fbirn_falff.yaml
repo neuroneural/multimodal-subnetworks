@@ -1,0 +1,66 @@
+# resnet3d_gender_bn_64base_2.2.2.2_exp01.yaml
+
+mongo:
+  host: "10.245.12.58"
+  host_slurm: "arctrdcn018.rs.gsu.edu"
+  dbname: "multimodalSubnetworks"
+  collection: "fbirn_falff"  # Will cycle through collections
+  index_id: "id"
+  labelfield: "gender.encoded"  # Using encoded gender (0: Male, 1: Female)
+  datafield: "bin"  # Points to .bin collections
+  cv_folds: 10
+  validation_percent: 0.2
+
+wandb:
+  team: "pavalipopov"  # Your specified team name
+  project: "multimodal-subnetworks-rev"  # Your requested project name
+
+  #team: "neuroneural"  # Your specified team name
+  #project: "testing_with_Joanne"  # Your requested project name
+
+bit16: False
+
+model:
+  config_file: /data/users2/jwardell1/multimodal-subnetworks/conf/resnet3d_gender_bn_64base_2.2.2.2_exp01.yaml
+  n_classes: 1  # Binary gender classification
+  model_channels: 64  # ResNet base channels
+  model_label: "_resnet3d_gender_64base"
+  volume_shape: [256, 256, 256]
+  maxshape: 300
+  optimize_inline: False
+  use_groupnorm: False  # Using BatchNorm
+  use_me: True  # Memory efficient version
+  loss_weight: [0.5, 0.5]  # Balanced weights
+
+paths:
+  loadcheckpoint: False
+  model: "../logs/tmp/new_test_fbirn_falff/model.last.pth"
+  logdir: "./logs/tmp/new_test_fbirn_falff/"
+
+client_creator:
+  crop_tensor: False
+  normalize: False  # Data already normalized
+
+experiment:
+  lr_scale: 0.01
+  maxreps: 9  # 3 reps per modality (3 modalities)
+  cubesizes_code: 256
+  numcubes_code: 1
+  numvolumes_code: 2
+  weights_code: 1
+  databases_code: "multimodalSubnetworks"
+  collections_code: "fbirn_falff"
+  dbfields_code: ["image", "gender"]
+  epochs_code: 60
+  prefetches_code: 16
+  attenuates_code: 0.8
+
+resnet_specific:
+  block_type: "basic"
+  layers: [2, 2, 2, 2]  # ResNet architecture
+  initial_stride: 2
+  initial_kernel: 7
+  initial_pool: True
+  dropout: 0.2
+  use_checkpointing: True
+
