@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH -N 1                    # Number of nodes
 #SBATCH -n 1                    # Number of tasks (processes)
-#SBATCH -c 8                    # CPU cores per task
-#SBATCH --mem=64g               # Memory allocation
+#SBATCH -c 20                    # CPU cores per task
+#SBATCH --mem=96g               # Memory allocation
 #SBATCH -p qTRDGPUH             # Partition name
 #SBATCH -t 1440                 # Time limit in minutes
 #SBATCH --gres=gpu:V100:2            # Single GPU sufficient for ResNet3D
@@ -43,13 +43,13 @@ modality_id=$(( TASK_ID % ${#MODALITY[@]} ))
 echo "Running with dataset: ${DATASETS[$dataset_id]}"
 echo "Running with modality: ${MODALITY[$modality_id]}"
 
-python train_script_rev.py \
-  --config-name new_conf \
-  --config-dir conf \
-  experiment.experiment_name="baselines" \
-  experiment.collections="${DATASETS[$dataset_id]}" \
-  experiment.dbfields="[${MODALITY[$modality_id]}]" \
-  experiment.metafields="[gender_encoded]"
+# python train_script_rev.py \
+#   --config-name new_conf \
+#   --config-dir conf \
+#   experiment.experiment_name="baselines" \
+#   experiment.collections="${DATASETS[$dataset_id]}" \
+#   experiment.dbfields="[${MODALITY[$modality_id]}]" \
+#   experiment.metafields="[gender_encoded]"
 
 ## FBIRN modalities
 # python train_script_rev.py \
@@ -77,14 +77,14 @@ python train_script_rev.py \
 #   experiment.metafields="[gender_encoded]"
 
 
-## TEST
-# python train_script_rev.py \
-#   --config-name new_conf \
-#   --config-dir conf \
-#   experiment.experiment_name="test" \
-#   experiment.collections="fbirn" \
-#   experiment.dbfields="[smri]" \
-#   experiment.metafields="[gender_encoded]"
+# TEST
+python train_script_rev.py \
+  --config-name test_conf \
+  --config-dir conf \
+  experiment.experiment_name="test" \
+  experiment.collections="fbirn" \
+  experiment.dbfields="[falff, smri, dwi]" \
+  experiment.metafields="[gender_encoded]"
   
 # Cleanup
 sleep 10s
