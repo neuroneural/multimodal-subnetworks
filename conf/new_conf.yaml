@@ -5,18 +5,10 @@ mongo:
   host_slurm: "arctrdcn018.rs.gsu.edu"
   validation_percent: 0.2
   index_id: "id"
-  #dbname: "multimodalSubnetworks"
-  #collection: "fbirn_dwi"  
-  #labelfield: "gender.encoded" 
-  #datafield: "bin"  # Points to .bin collections
   
-
 wandb:
   team: "neuroneural"  # Your specified team name
   project: "holographic_project"  # Your requested project name
-        # team: "neuro-imaging-mmsn"  # Your specified team name
-        # project: "multimodal-subnetworks"  # Your requested project name
-
 
 bit16: False
 
@@ -49,10 +41,10 @@ experiment:
   numcubes: 1
   numvolumes: 8
   weights: 1
-  databases: "???"
-  collections: "???"
-  # collections: "fbirn_falff"
-  dbfields: ["image", "gender"]
+  databases: "MindfulTensors"
+  collections: "fbirn"
+  dbfields: ["falff"]
+  metafields: ["gender_encoded"]
   epochs: 60
   prefetches: 16
   attenuates: 0.8
